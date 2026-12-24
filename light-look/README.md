@@ -8,7 +8,8 @@ feel: the colours are dark grey with blue accents.
 | File | Effect |
 |---|---|
 | `~/.config/niri/light-look.kdl` | Blue focus ring, rounded corners, blur, cursor, animations |
-| `~/.config/noctalia/60-light-look.toml` | Slim full-width bar, clock in the middle, grey palette |
+| `~/.config/noctalia/60-light-look.toml` | Slim full-width bar, clock in the middle, dock, grey palette, wallpaper |
+| `~/.local/share/wallpapers/light-look-waves.png` | The wallpaper |
 | `~/.config/kitty/light-look.conf` | Terminal colours and font |
 | `~/.config/fontconfig/conf.d/60-light-look.conf` | Default fonts for all apps |
 
@@ -38,6 +39,6 @@ again.
 ./uninstall.sh
 ```
 
-**The bar did not change?** Settings saved from Noctalia's own settings window
-win over config files. Reset the bar settings there. If you do not use
+**The bar, dock or wallpaper did not change?** Settings saved from Noctalia's own settings window
+win over config files. Reset them there, and pick the wallpaper once by hand. If you do not use
 Noctalia, its file is simply ignored.

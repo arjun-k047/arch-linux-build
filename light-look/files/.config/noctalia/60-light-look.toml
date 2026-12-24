@@ -5,10 +5,18 @@ source = "community"
 community_palette = "ADW"
 
 [shell]
+# The first-run window would offer its own palette in place of this one.
+setup_wizard_enabled = false
 font_family = "sans-serif"
 
 [wallpaper]
 transition = ["fade", "zoom"]
+
+[wallpaper.default]
+path = "~/.local/share/wallpapers/light-look-waves.png"
+
+[dock]
+enabled = true
 
 [bar.default]
 thickness = 30

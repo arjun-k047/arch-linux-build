@@ -4,6 +4,10 @@
 source = "custom"
 custom_palette = "Emerald"
 
+[shell]
+# The first-run window would offer its own palette in place of this one.
+setup_wizard_enabled = false
+
 [wallpaper]
 transition = ["disc", "wipe"]
 
