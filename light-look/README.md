@@ -8,7 +8,8 @@ feel: the colours are dark grey with blue accents.
 | File | Effect |
 |---|---|
 | `~/.config/niri/light-look.kdl` | Blue focus ring, rounded corners, blur, cursor, animations |
-| `~/.config/noctalia/60-light-look.toml` | Slim full-width bar, clock in the middle, dock, grey palette, wallpaper |
+| `~/.config/noctalia/60-light-look.toml` | Slim full-width bar, clock in the middle, see-through dock, wallpaper |
+| `~/.config/noctalia/palettes/LightLook.json` | The grey and blue palette, also usable by itself in Noctalia |
 | `~/.local/share/wallpapers/light-look-waves.png` | The wallpaper |
 | `~/.config/kitty/light-look.conf` | Terminal colours and font |
 | `~/.config/fontconfig/conf.d/60-light-look.conf` | Default fonts for all apps |

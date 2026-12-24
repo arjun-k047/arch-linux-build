@@ -1,8 +1,8 @@
 # Light look: slim full-width bar with the clock in the middle.
 # Noctalia merges every .toml file in this folder.
 [theme]
-source = "community"
-community_palette = "ADW"
+source = "custom"
+custom_palette = "LightLook"
 
 [shell]
 # The first-run window would offer its own palette in place of this one.
@@ -17,6 +17,7 @@ path = "~/.local/share/wallpapers/light-look-waves.png"
 
 [dock]
 enabled = true
+background_opacity = 0.35
 
 [bar.default]
 thickness = 30
@@ -24,7 +25,7 @@ margin_ends = 0
 margin_edge = 0
 radius = 0
 border_width = 0.0
-background_opacity = 0.80
+background_opacity = 0.85
 font_family = "sans-serif"
 padding = 12
 widget_spacing = 12
