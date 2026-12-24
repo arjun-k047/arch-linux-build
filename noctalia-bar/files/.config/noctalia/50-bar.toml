@@ -1,0 +1,47 @@
+# Bar layout and click behaviour only. Colours, size and fonts stay as you have them.
+# Noctalia merges every .toml file in this folder.
+[bar.default]
+start = ["launcher", "workspaces", "active_window"]
+center = ["clock"]
+end = ["media", "privacy", "tray", "battery", "network", "bluetooth", "volume", "notifications", "control-center"]
+
+[widget.workspaces]
+style = "minimal"
+
+[widget.active_window]
+min_length = 0
+max_length = 260
+title_scroll = "on_hover"
+
+[widget.clock]
+format = "{:%a %d %b   %H:%M}"
+
+[widget.media]
+hide_when_no_media = true
+circular_album_art = true
+max_length = 200
+title_scroll = "on_hover"
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.network]
+show_label = false
+
+[widget.control-center]
+glyph = "adjustments-horizontal"
+
+# Panels open under the icon you click
+[shell.panel]
+open_near_click_control_center = true
+open_near_click_session = true
+
+# Right-click opens the same panel as left-click, instead of switching things off
+[widget.network.actions]
+right = "panel-toggle control-center network"
+
+[widget.bluetooth.actions]
+right = "panel-toggle control-center bluetooth"
+
+[widget.notifications.actions]
+right = "panel-toggle control-center notifications"
