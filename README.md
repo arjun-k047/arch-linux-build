@@ -17,39 +17,43 @@ projects and may differ on your system.
 
 ## Quick start
 
-For a basic Arch install with no desktop yet. You need:
-
-- a normal user that can use `sudo`
-- an internet connection
-- the graphics driver for your machine: `mesa` for Intel and AMD, or see the
-  [Arch wiki](https://wiki.archlinux.org/title/NVIDIA) for NVIDIA
+First install Arch itself, for example with
+[`archinstall`](https://wiki.archlinux.org/title/Archinstall) and its *Minimal*
+profile. Create a user that can use `sudo`. Then log in as that user, with an
+internet connection, and run:
 
 ```sh
-sudo pacman -Syu --needed git
-git clone https://github.com/arjun-k047/arch-linux-build.git
-cd arch-linux-build
-./setup.sh              # or: ./setup.sh emerald
+bash <(curl -fsSL https://raw.githubusercontent.com/arjun-k047/arch-linux-build/main/get.sh)
 ```
 
-The script shows what it will install and asks before it starts. It updates the
-system, installs the packages (about 400 MB to download), then installs
-`niri-base`, `terminal` and the look.
+For the green look, add ` emerald` at the end. The project is saved in
+`~/arch-linux-build`. If you prefer to read the scripts first, clone it yourself and
+run `./setup.sh`.
 
-When it is done, log out, log in on the text screen and run:
+The script shows its plan, asks its questions at the start, and then:
 
-```sh
-niri-session
-```
+1. updates the system and installs the desktop packages
+2. installs the graphics driver for Intel, AMD, or NVIDIA (GTX 16 series, RTX 20
+   series and newer)
+3. sets up NetworkManager if nothing else manages your network, and Bluetooth if you
+   have an adapter
+4. installs the macOS-style themes from the AUR for the light look, and `paru` to
+   build them if you have no AUR helper. This can take 15 minutes or more
+5. copies the settings of `niri-base`, `terminal` and the look
+6. adds a graphical login screen, unless you already have one
+
+Restart when it is done, and log in.
+
+The driver, the login screen and the AUR themes each have their own question. The
+light look works without the themes, with plainer icons.
 
 | Option | Effect |
 |---|---|
 | `--dry-run` | Show the plan and stop |
-| `--no-aur` | Skip the optional themes from the AUR |
-| `--yes` | Do not ask anything |
-
-The light look is closest to the picture with the macOS-style theme, icons and
-cursor. They come from the AUR, so they are only offered if you have `paru` or
-`yay`. Without them it still works, with plainer icons.
+| `--yes` | Answer yes to every question. AUR build files are not shown for review |
+| `--no-driver` | Leave the graphics driver alone |
+| `--no-login` | Keep the text login. Start the desktop with `niri-session` |
+| `--no-aur` | Skip the AUR themes |
 
 ## First keys to know
 
@@ -75,6 +79,7 @@ Each folder works on its own and has its own README.
 | [noctalia-bar](noctalia-bar) | Only the bar layout and click behaviour, no colours | no |
 | [terminal](terminal) | kitty, zsh, starship prompt, fastfetch greeting | no |
 | [scripts](scripts) | Focus follows the charger, and a password window for `sudo -A` | no |
+| [login-screen](login-screen) | Graphical login screen that matches Noctalia | yes |
 | [battery-limit](battery-limit) | Stop charging at 80% | yes |
 | [wifi-tdls-off](wifi-tdls-off) | Fix Wi-Fi stalls caused by TDLS on some cards | yes |
 
@@ -86,7 +91,7 @@ cd arch-linux-build/light-look
 ./install.sh
 ```
 
-Use `sudo ./install.sh` for the two modules that need root.
+Use `sudo ./install.sh` for the modules that need root.
 
 ## Switch looks
 
@@ -103,12 +108,13 @@ Run `./uninstall.sh` in each module folder, in the reverse order you installed t
 After `setup.sh`:
 
 ```sh
+sudo ./login-screen/uninstall.sh
 ./light-look/uninstall.sh    # or emerald-look
 ./terminal/uninstall.sh
 ./niri-base/uninstall.sh
 ```
 
-Packages stay installed.
+Packages stay installed, and so do the driver, NetworkManager and Bluetooth.
 
 ## What happens to your files
 
@@ -126,6 +132,9 @@ Everything under `files/` mirrors your home folder, or `/` for the root modules.
 
 - **The bar, dock or colours did not change:** settings saved in Noctalia's own
   settings window win over config files. Reset them there.
+- **No login screen, or a black screen after restarting:** press Ctrl+Alt+F2, log in,
+  and run `sudo systemctl disable greetd`. Then restart and check your graphics
+  driver.
 - **niri does not start:** run `niri validate`, and check that your graphics driver
   is installed.
 - **Your monitor needs another mode or position:** add it to
@@ -133,9 +142,14 @@ Everything under `files/` mirrors your home folder, or `/` for the root modules.
 
 ## Tested with
 
-niri 26.04, Noctalia 5.8 and kitty 0.51. `setup.sh` was run with the light look on
-a clean Arch container, without the AUR themes. `./test.sh` installs and removes
-every module in a temporary folder and checks that nothing is left over.
+The desktop itself is used daily on one laptop with Intel and NVIDIA graphics, with
+niri 26.04, Noctalia 5.8 and kitty 0.51.
+
+`get.sh` and `setup.sh` were run from start to finish in clean Arch containers, with
+both looks and the NVIDIA driver, and the AUR themes were built there too. A container cannot start a desktop,
+so **the driver and login screen steps have not been tried on other hardware**, and
+AMD is untested. `./test.sh` installs and removes every module in a temporary folder
+and checks that nothing is left over.
 
 ## Licence
 
