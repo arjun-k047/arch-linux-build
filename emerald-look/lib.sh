@@ -5,12 +5,12 @@ die() { printf '%s\n' "$*" >&2; exit 1; }
 
 if [ "${scope:-home}" = system ]; then
   root=${DESTDIR:-}
-  state=$root/var/lib/niri-bits/$name
+  state=$root/var/lib/arch-linux-build/$name
   [ -n "$root" ] || [ "$(id -u)" = 0 ] || die "run this one with sudo, it changes files in /etc"
 else
   [ "$(id -u)" != 0 ] || die "run this one without sudo, it changes your home folder"
   root=$HOME
-  state=${XDG_STATE_HOME:-$HOME/.local/state}/niri-bits/$name
+  state=${XDG_STATE_HOME:-$HOME/.local/state}/arch-linux-build/$name
 fi
 
 hash_of() { sha256sum < "$1" | cut -d' ' -f1; }

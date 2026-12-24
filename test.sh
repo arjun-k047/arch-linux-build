@@ -46,7 +46,7 @@ for m in "${modules[@]}"; do
     done < <(find "$m/files" -type f -print0)
     run "$home" "$m/uninstall.sh"
     rm -rf "$home/.cache" "$home/.local/state/zsh"
-    rmdir "$home/.local/state/niri-bits" "$home/var/lib/niri-bits" 2>/dev/null || true
+    rmdir "$home/.local/state/arch-linux-build" "$home/var/lib/arch-linux-build" 2>/dev/null || true
     snapshot "$home" > "$tmp/after"
     diff "$tmp/before" "$tmp/after" || { echo "FAIL $m ($case home) left changes behind"; exit 1; }
   done

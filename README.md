@@ -1,4 +1,4 @@
-# niri-bits
+# arch-linux-build
 
 Small, separate pieces of a [niri](https://github.com/YaLTeR/niri) and
 [Noctalia](https://github.com/noctalia-dev/noctalia) desktop on Arch Linux.
@@ -28,8 +28,8 @@ Take one, take a few, leave the rest. Each folder works on its own.
 ## Install one
 
 ```sh
-git clone https://github.com/arjun-k047/niri-bits.git
-cd niri-bits/light-look
+git clone https://github.com/arjun-k047/arch-linux-build.git
+cd arch-linux-build/light-look
 ./install.sh --dry-run    # shows what would change
 ./install.sh
 ```
@@ -41,8 +41,8 @@ The two modules that need root are run with `sudo ./install.sh`.
 ## What the installer does
 
 - It copies the files in that module's `files/` folder, and nothing else.
-- Files it replaces are backed up in `~/.local/state/niri-bits/`, and
-  `uninstall.sh` puts them back. Root modules use `/var/lib/niri-bits/`.
+- Files it replaces are backed up in `~/.local/state/arch-linux-build/`, and
+  `uninstall.sh` puts them back. Root modules use `/var/lib/arch-linux-build/`.
 - Files you edit afterwards are never overwritten or deleted, unless you pass
   `--force`.
 - It never installs packages. Each README lists what the module needs.
