@@ -6,7 +6,7 @@ Take one, take a few, leave the rest. Each folder works on its own.
 
 ![Desktop with a slim top bar, a dark terminal and a blue focus ring](images/light-look.png)
 
-*`light-look` with `niri-base` and `terminal`. The wallpaper and dock are Noctalia's own.*
+*`light-look` with `niri-base` and `terminal`.*
 
 ## Pick a module
 
@@ -23,7 +23,25 @@ Take one, take a few, leave the rest. Each folder works on its own.
 
 **Only want the light setup?** You need just `light-look`.
 
-**Starting from nothing?** Install `niri-base`, then `terminal`, then one look.
+## Starting from a basic Arch install
+
+You need a user with sudo, an internet connection and the graphics driver for your
+machine (`mesa` for Intel and AMD, see the
+[Arch wiki](https://wiki.archlinux.org/title/NVIDIA) for NVIDIA). Then:
+
+```sh
+sudo pacman -Syu --needed git
+git clone https://github.com/arjun-k047/arch-linux-build.git
+cd arch-linux-build
+./setup.sh --dry-run    # shows the plan
+./setup.sh              # or: ./setup.sh emerald
+```
+
+It shows the package list and asks first. Then it updates the system, installs the
+packages, and installs `niri-base`, `terminal` and the look. The macOS-style themes
+come from the AUR and are optional: they need `paru` or `yay`.
+
+When it is done, log in on a text console and run `niri-session`.
 
 ## Install one
 
@@ -45,7 +63,8 @@ The two modules that need root are run with `sudo ./install.sh`.
   `uninstall.sh` puts them back. Root modules use `/var/lib/arch-linux-build/`.
 - Files you edit afterwards are never overwritten or deleted, unless you pass
   `--force`.
-- It never installs packages. Each README lists what the module needs.
+- A module never installs packages, only `setup.sh` does. Each README lists what the
+  module needs.
 
 Prefer to do it by hand? Everything under `files/` mirrors your home folder (or
 `/` for the root modules), so you can copy single files yourself. That is also
