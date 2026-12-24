@@ -1,0 +1,41 @@
+// Light look: blue focus ring, macOS cursor, quick and soft animations.
+layout {
+    gaps 16
+    focus-ring {
+        on
+        width 2
+        active-color "#0a84ff"
+        inactive-color "#ffffff1a"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 20
+    clip-to-geometry true
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+blur {
+    passes 2
+    offset 3.0
+    noise 0.03
+    saturation 1.0
+}
+
+cursor {
+    xcursor-theme "macOS"
+    xcursor-size 24
+}
+
+animations {
+    workspace-switch { duration-ms 300; curve "ease-out-expo"; }
+    horizontal-view-movement { duration-ms 300; curve "ease-out-cubic"; }
+    window-movement { duration-ms 300; curve "ease-out-cubic"; }
+    window-resize { duration-ms 300; curve "ease-out-cubic"; }
+    window-open { duration-ms 300; curve "ease-out-expo"; }
+    window-close { duration-ms 200; curve "ease-out-quad"; }
+    overview-open-close { duration-ms 300; curve "ease-out-expo"; }
+}

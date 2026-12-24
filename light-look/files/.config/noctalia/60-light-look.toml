@@ -1,0 +1,69 @@
+# Light look: slim full-width bar with the clock in the middle.
+# Noctalia merges every .toml file in this folder.
+[theme]
+source = "community"
+community_palette = "ADW"
+
+[shell]
+font_family = "sans-serif"
+
+[wallpaper]
+transition = ["fade", "zoom"]
+
+[bar.default]
+thickness = 30
+margin_ends = 0
+margin_edge = 0
+radius = 0
+border_width = 0.0
+background_opacity = 0.80
+font_family = "sans-serif"
+padding = 12
+widget_spacing = 12
+start = ["launcher", "workspaces", "active_window"]
+center = ["clock"]
+end = ["media", "privacy", "tray", "battery", "network", "bluetooth", "volume", "notifications", "control-center"]
+
+[widget.workspaces]
+style = "minimal"
+focused_color = "primary"
+occupied_color = "on_surface"
+empty_color = "on_surface"
+
+[widget.active_window]
+min_length = 0
+max_length = 260
+title_scroll = "on_hover"
+
+[widget.clock]
+format = "{:%a %d %b   %H:%M}"
+
+[widget.media]
+hide_when_no_media = true
+circular_album_art = true
+max_length = 200
+title_scroll = "on_hover"
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.network]
+show_label = false
+
+[widget.control-center]
+glyph = "adjustments-horizontal"
+
+# Panels open under the icon you click
+[shell.panel]
+open_near_click_control_center = true
+open_near_click_session = true
+
+# Right-click opens the same panel as left-click, instead of switching things off
+[widget.network.actions]
+right = "panel-toggle control-center network"
+
+[widget.bluetooth.actions]
+right = "panel-toggle control-center bluetooth"
+
+[widget.notifications.actions]
+right = "panel-toggle control-center notifications"
