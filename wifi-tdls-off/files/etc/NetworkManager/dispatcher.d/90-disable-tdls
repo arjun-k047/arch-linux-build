@@ -1,0 +1,12 @@
+#!/bin/sh
+# Turn TDLS off each time Wi-Fi connects. Failed TDLS setups can stall some cards.
+# NetworkManager runs this as root with: $1 = interface, $2 = event.
+[ "$2" = up ] && [ -d "/sys/class/net/$1/wireless" ] || exit 0
+
+result=$(timeout 5 wpa_cli -p /run/wpa_supplicant -i "$1" set tdls_disabled 1 2>&1)
+if [ "$result" = OK ]; then
+    logger -t disable-tdls "TDLS turned off on $1"
+else
+    logger -t disable-tdls "Could not turn TDLS off on $1: $result"
+fi
+exit 0
