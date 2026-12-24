@@ -1,0 +1,3 @@
+# Lets Noctalia show the password window when an app asks for admin rights.
+[shell]
+polkit_agent = true

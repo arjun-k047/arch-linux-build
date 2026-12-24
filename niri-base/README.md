@@ -4,7 +4,8 @@ A complete niri config, split into short files, with keybindings that drive
 Noctalia.
 
 It replaces `~/.config/niri/config.kdl` (your old one is backed up) and adds the
-folder `~/.config/niri/base/`.
+folder `~/.config/niri/base/`. A small Noctalia file, `40-niri-base.toml`, turns on
+the password window for apps that need admin rights.
 
 ## Needs
 
