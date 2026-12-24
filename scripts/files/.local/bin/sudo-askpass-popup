@@ -1,0 +1,56 @@
+#!/usr/bin/python3 -I
+"""SUDO_ASKPASS helper: password popup via pinentry.
+The password goes only from pinentry to sudo's pipe. It is never logged or stored."""
+import os, shlex, shutil, subprocess, sys
+from urllib.parse import unquote_to_bytes
+
+def esc(s):
+    return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+try:
+    with open(f"/proc/{os.getppid()}/cmdline", "rb") as f:
+        args = [a.decode(errors="replace") for a in f.read().split(b"\0")[:-1]]
+    command = shlex.join(args)
+except OSError:
+    command = "(could not read the command)"
+if len(command) > 900:
+    command = command[:900] + " ... (cut)"
+
+prog = next((p for p in ("/usr/bin/pinentry-gtk", "/usr/bin/pinentry-qt") if
+             os.path.exists(p) and "not found" not in subprocess.run(
+                 ["/usr/bin/ldd", p], capture_output=True, text=True).stdout), None)
+if not prog:
+    sys.exit("sudo-askpass-popup: no usable pinentry")
+
+p = subprocess.Popen([prog], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+def reply():
+    data = b""
+    for line in p.stdout:
+        line = line.rstrip(b"\n")
+        if line.startswith(b"D "):
+            data += line[2:]
+        elif line.startswith(b"OK"):
+            return True, data
+        elif line.startswith(b"ERR"):
+            return False, b""
+    return False, b""
+
+def send(cmd):
+    p.stdin.write(cmd.encode() + b"\n")
+    p.stdin.flush()
+    return reply()
+
+reply()
+send("SETTITLE sudo password")
+send("SETDESC " + esc("This command wants to run as root:\n\n" + command))
+send("SETPROMPT Password:")
+send("SETTIMEOUT 540")
+ok, data = send("GETPIN")
+try:
+    p.stdin.write(b"BYE\n"); p.stdin.close()
+except OSError:
+    pass
+if not ok:
+    sys.exit(1)
+sys.stdout.buffer.write(unquote_to_bytes(data) + b"\n")

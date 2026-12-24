@@ -1,0 +1,35 @@
+#!/bin/bash
+# Focus the external monitor while charging, and the laptop screen otherwise.
+# New windows open on the focused screen. Acts only when something is plugged or unplugged.
+# Set LAPTOP and EXTERNAL to the names from `niri msg outputs` if the guess is wrong.
+set -u
+outputs() { niri msg --json outputs 2>/dev/null | grep -oE '"(eDP|LVDS|DSI|HDMI|DP|DVI)-[A-Z0-9-]+"' | tr -d '"' | sort -u; }
+laptop() { [ -n "${LAPTOP:-}" ] && echo "$LAPTOP" || outputs | grep -E '^(eDP|LVDS|DSI)' | head -n 1; }
+external() { outputs | if [ -n "${EXTERNAL:-}" ]; then grep -xF -- "$EXTERNAL"; else grep -vE '^(eDP|LVDS|DSI)' | head -n 1; fi; }
+charging() {
+  local supply
+  for supply in /sys/class/power_supply/*; do
+    [ "$(cat "$supply/type" 2>/dev/null)" = Mains ] && [ "$(cat "$supply/online" 2>/dev/null)" = 1 ] && return
+  done
+  return 1
+}
+target() { local ext; ext=$(external); if [ -n "$ext" ] && charging; then echo "$ext"; else laptop; fi; }
+apply() {
+  local now; now=$(target)
+  [ -n "$now" ] && [ "$now" != "$last" ] || return 0
+  last=$now
+  niri msg action focus-monitor "$now"
+}
+
+if [ "${1:-}" = status ]; then
+  charging && echo "charging: yes" || echo "charging: no"
+  echo "laptop: $(laptop)"; echo "external: $(external)"; echo "main: $(target)"
+  exit
+fi
+exec 9> "$XDG_RUNTIME_DIR/monitor-mode.lock"
+flock -n 9 || exit 0
+last=
+sleep 1; apply
+while read -r line; do
+  case $line in UDEV*) sleep 1; apply ;; esac
+done < <(udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=drm 9>&-)
