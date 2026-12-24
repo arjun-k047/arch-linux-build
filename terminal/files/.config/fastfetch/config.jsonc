@@ -1,0 +1,15 @@
+{
+  "logo": { "source": "arch_small", "padding": { "top": 1, "left": 2, "right": 3 }, "color": { "1": "blue", "2": "cyan" } },
+  "display": { "separator": "  ", "color": { "keys": "blue" } },
+  "modules": [
+    "break",
+    { "type": "os", "key": "os    ", "format": "{name}" },
+    { "type": "kernel", "key": "kernel", "format": "{release}" },
+    { "type": "wm", "key": "wm    ", "format": "{pretty-name}" },
+    { "type": "memory", "key": "memory" },
+    { "type": "disk", "key": "disk  ", "folders": "/" },
+    { "type": "uptime", "key": "uptime" },
+    "break",
+    { "type": "colors", "symbol": "circle", "paddingLeft": 0 }
+  ]
+}
