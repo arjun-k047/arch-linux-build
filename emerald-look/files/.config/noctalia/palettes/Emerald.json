@@ -1,0 +1,4 @@
+{"version":2,"dark":{"primary":"#1FE39C","on_primary":"#02150E","secondary":"#0FAF78","on_secondary":"#02150E","tertiary":"#D6FFEC","on_tertiary":"#07281C","error":"#FF6F6F","on_error":"#2A0505","surface":"#03140E","on_surface":"#D6FFEC","surface_container":"#07281C","on_surface_variant":"#9FCDB9","outline_variant":"#0F6B4C","hover":"#0F6B4C","on_hover":"#EFFFF8",
+"terminal":{"background":"#03140E","foreground":"#D6FFEC","cursor":"#1FE39C","cursor_text":"#02150E","selection_bg":"#0F6B4C","selection_fg":"#EFFFF8",
+"normal":{"black":"#07281C","red":"#FF6F6F","green":"#1FE39C","yellow":"#E3D36B","blue":"#5CB8E0","magenta":"#C08FE8","cyan":"#4FE0D0","white":"#C4E8D8"},
+"bright":{"black":"#4E7D69","red":"#FF9494","green":"#7CF5C6","yellow":"#F2E693","blue":"#8AD0F0","magenta":"#D6B3F5","cyan":"#8AF0E4","white":"#EFFFF8"}}}}

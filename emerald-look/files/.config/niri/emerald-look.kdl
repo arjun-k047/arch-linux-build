@@ -1,0 +1,36 @@
+// Emerald look: green gradient focus ring, stronger blur, slower animations.
+layout {
+    gaps 14
+    focus-ring {
+        on
+        width 2
+        active-gradient from="#1fe39c" to="#0f6b4c" angle=135 relative-to="workspace-view"
+        inactive-color "#d6ffec22"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 20
+    clip-to-geometry true
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+blur {
+    passes 3
+    offset 3.5
+    noise 0.02
+    saturation 1.3
+}
+
+animations {
+    workspace-switch { duration-ms 450; curve "ease-out-cubic"; }
+    horizontal-view-movement { duration-ms 400; curve "ease-out-cubic"; }
+    window-movement { duration-ms 400; curve "ease-out-cubic"; }
+    window-resize { duration-ms 350; curve "ease-out-cubic"; }
+    window-open { duration-ms 400; curve "ease-out-cubic"; }
+    window-close { duration-ms 300; curve "ease-out-quad"; }
+    overview-open-close { duration-ms 400; curve "ease-out-cubic"; }
+}

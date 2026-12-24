@@ -1,0 +1,21 @@
+/* Emerald look */
+@define-color accent_color #1fe39c;
+@define-color accent_bg_color #0fa36f;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #041a12;
+@define-color window_fg_color #d6ffec;
+@define-color view_bg_color #03140e;
+@define-color view_fg_color #d6ffec;
+@define-color headerbar_bg_color #06241a;
+@define-color headerbar_fg_color #d6ffec;
+@define-color headerbar_backdrop_color #041a12;
+@define-color sidebar_bg_color #06241a;
+@define-color sidebar_fg_color #d6ffec;
+@define-color sidebar_backdrop_color #041a12;
+@define-color secondary_sidebar_bg_color #052016;
+@define-color card_bg_color #0a2e21;
+@define-color card_fg_color #d6ffec;
+@define-color popover_bg_color #07281c;
+@define-color popover_fg_color #d6ffec;
+@define-color dialog_bg_color #07281c;
+@define-color dialog_fg_color #d6ffec;
