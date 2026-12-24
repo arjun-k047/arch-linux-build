@@ -1,0 +1,12 @@
+input {
+    keyboard {
+        numlock
+        // xkb { layout "us"; }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    focus-follows-mouse
+    workspace-auto-back-and-forth
+}
